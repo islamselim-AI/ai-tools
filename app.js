@@ -217,6 +217,17 @@ document.addEventListener('error', e => {
   }
 }, true);
 function render(){ applyStatic(); renderTabs(); renderStats(); renderList(); }
+/* Sweep: any tile whose logo never arrived falls back to a clean monogram instead of an empty plate. */
+function logoSweep(){
+  document.querySelectorAll('.tool-tile').forEach(t => {
+    const img = t.querySelector('img'), mono = t.querySelector('.tile-mono');
+    if (!img || !mono) return;
+    const failed = (img.complete && img.naturalWidth < 16) || (!img.complete && img.getAttribute('data-tried') === '1');
+    if (failed) { img.style.display = 'none'; mono.style.display = 'grid'; const p = t.querySelector('.tile-logo'); if (p) p.classList.add('is-loaded'); }
+    img.setAttribute('data-tried','1');
+  });
+}
+setTimeout(logoSweep, 3500); setTimeout(logoSweep, 9000);
 
 document.getElementById('langBtn').addEventListener('click', () => {
   lang = lang === 'ar' ? 'en' : 'ar';
