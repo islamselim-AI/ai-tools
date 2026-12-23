@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل أدوات الذكاء الاصطناعي — أسعار وتاريخ فحص</title>
+<meta name="description" content="دليل عام لأدوات الذكاء الاصطناعي مقسّم حسب الاستخدام: كود، دردشة، بحث، محتوى، صور، فيديو، عروض، تعليم، ألعاب، وكلاء — بأسعار كل باقة وتاريخ فحص كل سعر.">
+<meta name="theme-color" content="#16233B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="tools.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">تخطَّ إلى المحتوى</a>
+
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="#/" aria-label="AI tools directory">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="img"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0284C7"/><stop offset=".55" stop-color="#38BDF8"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#bm)"/><circle cx="26" cy="26" r="8" fill="none" stroke="#fff" stroke-width="4"/><path d="M32 32l10 10M44 20v10M39 25h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong data-i18n="brand.name">دليل أدوات AI</strong>
+        <small data-i18n="brand.tag">كل أداة بمجانيها وباقاتها وسعرها وتاريخ فحصه</small>
+      </span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="الأقسام" data-i18n-attr="aria-label:nav.label"></nav>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span id="langLabel">English</span>
+    </button>
+  </div>
+</header>
+
+<main id="main"><div class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h1 data-i18n="hero.h1">أدوات الذكاء الاصطناعي، مرتّبة حسب اللي بتعمله فعلًا</h1>
+      <p class="lead" data-i18n="hero.lead">كل أداة في القسم اللي بتشتغل فيه أساسًا، وكل كارت فيه: بتعمل إيه في سطر، والمجاني بيسمح بإيه بالظبط، والباقات المدفوعة بسعرها الحقيقي، وتاريخ فحص السعر، ولينك شغّال.</p>
+    </div>
+    <aside class="hero-card">
+      <h2 data-i18n="hero.cardTitle">قاعدة الدليل</h2>
+      <p data-i18n="hero.card1">السعر من غير تاريخ مابيتكتبش هنا.</p>
+      <p data-i18n="hero.card2">كل رقم اتقرأ من صفحة الأداة نفسها، مش من مقال أو مقارنة.</p>
+      <p data-i18n="hero.card3">الأداة اللي بتخدم حاجتين بتتحط في استخدامها الأساسي، والتاني بيتكتب جنبها.</p>
+    </aside>
+  </section>
+
+  <div class="stat-row" id="stats"></div>
+
+  <div class="filterbar">
+    <input type="search" id="q" data-i18n-attr="placeholder:filter.ph" placeholder="دوّر على أداة بالاسم أو بالاستخدام…">
+    <label class="free-toggle"><input type="checkbox" id="freeOnly"> <span data-i18n="filter.free">اللي فيه مجاني بس</span></label>
+    <span class="filter-count" id="count"></span>
+  </div>
+
+  <div id="list"></div>
+  <p class="empty" id="empty" data-i18n="empty">مفيش أداة بالاسم ده.</p>
+
+  <section class="rule">
+    <h2 data-i18n="rule.title">إزاي بيتحدّث</h2>
+    <ul>
+      <li data-i18n="rule.li1">كل أداة ليها تاريخ فحص على الكارت. التاريخ القديم معناه إن السعر محتاج مراجعة.</li>
+      <li data-i18n="rule.li2">الباقات بتتكتب زي ما هي على صفحة الأداة: المجاني لوحده، وكل باقة بسعرها.</li>
+      <li data-i18n="rule.li3">الأسعار بتتغير والحدود بتتقلّص: افتح صفحة الأداة قبل ما تدفع.</li>
+      <li data-i18n="rule.li4">الأرقام بالدولار إلا لو مكتوب غير كده، وده سعر الاشتراك مش الضرايب.</li>
+    </ul>
+  </section>
+</div></main>
+
+<footer class="site-foot"><div class="wrap foot-inner">
+  <span id="footLeft"></span>
+  <span data-i18n="foot.right">الأسعار والحدود بتتغير: راجع صفحة الأداة قبل الاشتراك.</span>
+</div></footer>
+
+<script src="data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

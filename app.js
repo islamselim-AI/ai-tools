@@ -1,0 +1,158 @@
+/* AI tools directory — renders cards from data.js, Arabic default, English at ?lang=en */
+const TOOLS = window.TOOLS || [], CATS = window.CATS || [], HOMES = window.HOMES || {};
+const CHECKED = window.CHECKED;
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const EN_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function fmtDate(iso, lang){
+  const d = new Date(iso + 'T00:00:00');
+  return lang === 'ar' ? `${d.getDate()} ${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}`
+                       : `${d.getDate()} ${EN_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+const LEADS = {
+ code:{ar:'مساعدين جداد جوه المحرر: بيكمّلوا الكود، وبياخدوا مهمة كاملة ويعملوا pull request.',en:'Assistants inside the editor: they complete code and take a whole task through to a pull request.'},
+ chat:{ar:'المساعدين العامّين: كتابة وتحليل وملفات وصور، وكل واحد بقدراته.',en:'General assistants: writing, analysis, files and images, each with its own strengths.'},
+ search:{ar:'محرّكات إجابات وواجهات بحث للـAI: بترجع مصادر أو مقتطفات جاهزة للموديل.',en:'Answer engines and search APIs for AI: they return sources or ready context for a model.'},
+ content:{ar:'كتابة وتسويق وتصميم محتوى: من فكرة لبوست أو مقال أو تصميم جاهز.',en:'Writing, marketing and content design: from an idea to a post, an article or a finished design.'},
+ images:{ar:'توليد وتعديل الصور: موديلات مختلفة في الأسلوب والسعر، وبعضها بيدمج في أدواتك.',en:'Image generation and editing: different styles and prices, some wired into the tools you already use.'},
+ video:{ar:'توليد فيديو من نص أو صورة، وأفاتار ناطق، ومونتاج بالـAI.',en:'Text- and image-to-video, talking avatars, and AI-assisted editing.'},
+ present:{ar:'عروض تقديمية من فكرة أو ملف: سلايدات بتتصمم لوحدها وبقت تشتغل جوه PowerPoint وSlides.',en:'Decks from a prompt or a file: slides that lay themselves out, some inside PowerPoint and Slides.'},
+ edu:{ar:'أدوات للمعلم والطالب: تحضير دروس، تقييم، تلخيص مصادر، وتغذية راجعة.',en:'Tools for teachers and students: lesson prep, assessment, source summarising and feedback.'},
+ games:{ar:'أصول و3D وأفكار ألعاب: من صورة لشخصية أو موديل جاهز للمحرك.',en:'Game assets, 3D and design help: from an image to a character or an engine-ready model.'},
+ agents:{ar:'وكلاء وأتمتة: بيربطوا التطبيقات وينفّذوا خطوات لوحدهم بدل ما تعملها بإيدك.',en:'Agents and automation: they connect apps and run steps for you.'}
+};
+const T = {
+ 'a11y.skip':{ar:'تخطَّ إلى المحتوى',en:'Skip to content'},
+ 'brand.name':{ar:'دليل أدوات AI',en:'AI tools directory'},
+ 'brand.tag':{ar:'كل أداة بمجانيها وباقاتها وسعرها وتاريخ فحصه',en:'Every tool with its free tier, plans, prices and check date'},
+ 'nav.label':{ar:'الأقسام',en:'Sections'},
+ 'nav.all':{ar:'الكل',en:'All'},
+ 'hero.h1':{ar:'أدوات الذكاء الاصطناعي، مرتّبة حسب اللي بتعمله فعلًا',en:'AI tools, sorted by what they actually do'},
+ 'hero.lead':{ar:'كل أداة في القسم اللي بتشتغل فيه أساسًا، وكل كارت فيه: بتعمل إيه في سطر، والمجاني بيسمح بإيه بالظبط، والباقات المدفوعة بسعرها الحقيقي، وتاريخ فحص السعر، ولينك شغّال.',en:'Each tool sits in the category it really works in. Every card carries: what it does in one line, what the free tier actually allows, the paid plans at their real prices, the date the price was checked, and a working link.'},
+ 'hero.cardTitle':{ar:'قاعدة الدليل',en:'How this list is kept'},
+ 'hero.card1':{ar:'السعر من غير تاريخ مابيتكتبش هنا.',en:'A price with no date is not written here.'},
+ 'hero.card2':{ar:'كل رقم اتقرأ من صفحة الأداة نفسها، مش من مقال أو مقارنة.',en:'Every number was read on the tool’s own page, not from an article or a comparison.'},
+ 'hero.card3':{ar:'الأداة اللي بتخدم حاجتين بتتحط في استخدامها الأساسي، والتاني بيتكتب جنبها.',en:'A tool that serves two jobs sits in its main one, with the second noted beside it.'},
+ 'filter.ph':{ar:'دوّر على أداة بالاسم أو بالاستخدام…',en:'Search a tool by name or use…'},
+ 'filter.free':{ar:'اللي فيه مجاني بس',en:'Free options only'},
+ 'empty':{ar:'مفيش أداة بالاسم ده.',en:'No tool matches that.'},
+ 'rule.title':{ar:'إزاي بيتحدّث',en:'How it is kept current'},
+ 'rule.li1':{ar:'كل أداة ليها تاريخ فحص على الكارت. التاريخ القديم معناه إن السعر محتاج مراجعة.',en:'Every card carries a check date. An old date means the price needs another look.'},
+ 'rule.li2':{ar:'الباقات بتتكتب زي ما هي على صفحة الأداة: المجاني لوحده، وكل باقة بسعرها.',en:'Plans are copied as the tool’s page states them: the free tier on its own, each paid plan with its price.'},
+ 'rule.li3':{ar:'الأسعار بتتغير والحدود بتتقلّص: افتح صفحة الأداة قبل ما تدفع.',en:'Prices move and limits shrink: open the tool’s page before you pay.'},
+ 'rule.li4':{ar:'الأرقام بالدولار إلا لو مكتوب غير كده، وده سعر الاشتراك مش الضرايب.',en:'Amounts are in US dollars unless marked otherwise, and are subscription prices before tax.'},
+ 'foot.right':{ar:'الأسعار والحدود بتتغير: راجع صفحة الأداة قبل الاشتراك.',en:'Prices and limits move: check the tool’s page before subscribing.'},
+ 'badge.free':{ar:'مجاني',en:'Free'},
+ 'badge.tier':{ar:'فيه مجاني',en:'Free tier'},
+ 'badge.paid':{ar:'مدفوع بس',en:'Paid only'},
+ 'free.label':{ar:'المجاني بيسمح بـ',en:'The free tier allows'},
+ 'open':{ar:'افتح الأداة',en:'Open tool'},
+ 'pricing':{ar:'صفحة الأسعار',en:'Pricing page'},
+ 'checked':{ar:'فُحص',en:'Checked'},
+ 'also':{ar:'كمان:',en:'Also:'},
+ 'tools':{ar:'أداة',en:'tools'},
+ 'stat.tools':{ar:'أداة في الدليل',en:'tools listed'},
+ 'stat.cats':{ar:'قسم',en:'categories'},
+ 'stat.free':{ar:'فيها باقة مجانية',en:'have a free tier'},
+ 'stat.paid':{ar:'مدفوعة بالكامل',en:'paid only'},
+ 'foot.left':{ar:'كل الأسعار اتقرأت من صفحات الأدوات يوم',en:'Every price was read from the tools’ own pages on'}
+};
+let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ar';
+const t = k => (T[k] && T[k][lang]) || k;
+
+function applyStatic(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langLabel').textContent = lang === 'ar' ? 'English' : 'العربية';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+    el.dataset.i18nAttr.split(',').forEach(pair => {
+      const [attr, key] = pair.split(':');
+      el.setAttribute(attr.trim(), t(key.trim()));
+    });
+  });
+  document.getElementById('heroEyebrow').textContent = (lang === 'ar' ? 'آخر فحص: ' : 'Last check: ') + fmtDate(CHECKED, lang);
+  document.getElementById('footLeft').textContent = t('foot.left') + ' ' + fmtDate(CHECKED, lang) + (lang === 'ar' ? '.' : '.');
+}
+
+function renderTabs(){
+  const nav = document.getElementById('tabs');
+  const cur = (location.hash.replace('#/','') || 'all');
+  nav.innerHTML = ['all', ...CATS.map(c => c.id)].map(id => {
+    const label = id === 'all' ? t('nav.all') : (CATS.find(c => c.id === id)[lang] || '');
+    return `<a href="#/${id === 'all' ? '' : id}" data-route="${id}" class="tab${cur === id ? ' is-active' : ''}">${label}</a>`;
+  }).join('');
+}
+
+function renderStats(){
+  const freeCount = TOOLS.filter(x => x.badge !== 'paid').length;
+  const paidCount = TOOLS.filter(x => x.badge === 'paid').length;
+  const tiles = [
+    [TOOLS.length, t('stat.tools')],
+    [CATS.length, t('stat.cats')],
+    [freeCount, t('stat.free')],
+    [paidCount, t('stat.paid')]
+  ];
+  document.getElementById('stats').innerHTML = tiles.map(([n, l]) =>
+    `<div class="stat-tile"><span class="stat-num">${n}</span><span class="stat-label">${l}</span></div>`).join('');
+}
+
+function card(x){
+  const i = lang === 'ar' ? 0 : 1;
+  const badgeLabel = t('badge.' + x.badge);
+  const home = HOMES[x.id] || x.url;
+  const alsoCat = x.also ? `<span class="also">${t('also')} ${x.also}</span>` : '';
+  const plans = x.plans.map(p => `<li class="plan"><span class="plan-n">${p[0]}</span><span class="plan-p">${p[lang === 'ar' ? 1 : 2]}</span></li>`).join('');
+  const note = x.note ? `<p class="tool-note">${x.note[i]}</p>` : '';
+  return `<article class="tool-card is-${x.badge}" data-name="${x.name.toLowerCase()} ${x.cat}">
+    <div class="tool-top"><h3 class="tool-name">${x.name}</h3><span class="badge is-${x.badge}">${badgeLabel}</span></div>
+    <p class="tool-what">${x.what[i]}</p>
+    ${alsoCat}
+    <div class="free-box"><span class="fb-label">${t('free.label')}</span><p>${x.free[i]}</p></div>
+    <ul class="plans">${plans}</ul>
+    ${note}
+    <div class="tool-foot">
+      <span class="chk">${t('checked')} ${fmtDate(x.chk, lang)}</span>
+      <span class="tool-actions">
+        <a class="btn btn-primary btn-sm" href="${home}" target="_blank" rel="noopener">${t('open')}</a>
+        <a class="btn btn-ghost btn-sm" href="${x.url}" target="_blank" rel="noopener">${t('pricing')}</a>
+      </span>
+    </div>
+  </article>`;
+}
+
+function renderList(){
+  const route = location.hash.replace('#/','') || 'all';
+  const q = (document.getElementById('q').value || '').trim().toLowerCase();
+  const freeOnly = document.getElementById('freeOnly').checked;
+  const cats = route === 'all' ? CATS : CATS.filter(c => c.id === route);
+  let shown = 0, html = '';
+  cats.forEach(c => {
+    const items = TOOLS.filter(x => x.cat === c.id)
+      .filter(x => !freeOnly || x.badge !== 'paid')
+      .filter(x => !q || (x.name + ' ' + x.what.join(' ') + ' ' + x.free.join(' ') + ' ' + x.cat + ' ' + (x.also||'')).toLowerCase().includes(q));
+    if (!items.length) return;
+    shown += items.length;
+    html += `<section class="cat-block" id="cat-${c.id}">
+      <div class="cat-head"><h2>${c[lang]}</h2><span class="cat-count">${items.length} ${t('tools')}</span></div>
+      <p class="cat-sub">${LEADS[c.id][lang]}</p>
+      <div class="tool-grid">${items.map(card).join('')}</div>
+    </section>`;
+  });
+  document.getElementById('list').innerHTML = html;
+  document.getElementById('empty').style.display = shown ? 'none' : 'block';
+  document.getElementById('count').textContent = `${shown} ${t('tools')}`;
+}
+
+function render(){ applyStatic(); renderTabs(); renderStats(); renderList(); }
+
+document.getElementById('langBtn').addEventListener('click', () => {
+  lang = lang === 'ar' ? 'en' : 'ar';
+  const url = new URL(location.href);
+  if (lang === 'en') url.searchParams.set('lang','en'); else url.searchParams.delete('lang');
+  history.replaceState(null, '', url.pathname + url.search + location.hash);
+  render();
+});
+window.addEventListener('hashchange', () => { renderTabs(); renderList(); });
+document.getElementById('q').addEventListener('input', renderList);
+document.getElementById('freeOnly').addEventListener('change', renderList);
+render();
