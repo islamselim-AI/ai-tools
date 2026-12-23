@@ -49,6 +49,7 @@ const T = {
  'pricing':{ar:'صفحة الأسعار',en:'Pricing page'},
  'checked':{ar:'فُحص',en:'Checked'},
  'also':{ar:'كمان:',en:'Also:'},
+ 'noprice':{ar:'السعر مش مقروء من الصفحة الرسمية',en:'Price not readable on the official page'},
  'tools':{ar:'أداة',en:'tools'},
  'stat.tools':{ar:'أداة في الدليل',en:'tools listed'},
  'stat.cats':{ar:'قسم',en:'categories'},
@@ -101,7 +102,9 @@ function card(x){
   const badgeLabel = t('badge.' + x.badge);
   const home = HOMES[x.id] || x.url;
   const alsoCat = x.also ? `<span class="also">${t('also')} ${x.also}</span>` : '';
-  const plans = x.plans.map(p => `<li class="plan"><span class="plan-n">${p[0]}</span><span class="plan-p">${p[lang === 'ar' ? 1 : 2]}</span></li>`).join('');
+  const plans = x.plans.length
+    ? x.plans.map(p => `<li class="plan"><span class="plan-n">${p[0]}</span><span class="plan-p">${p[lang === 'ar' ? 1 : 2]}</span></li>`).join('')
+    : `<li class="plan"><span class="plan-n">${t('noprice')}</span></li>`;
   const note = x.note ? `<p class="tool-note">${x.note[i]}</p>` : '';
   return `<article class="tool-card is-${x.badge}" data-name="${x.name.toLowerCase()} ${x.cat}">
     <div class="tool-top"><h3 class="tool-name">${x.name}</h3><span class="badge is-${x.badge}">${badgeLabel}</span></div>
@@ -127,8 +130,10 @@ function renderList(){
   const cats = route === 'all' ? CATS : CATS.filter(c => c.id === route);
   let shown = 0, html = '';
   cats.forEach(c => {
+    const BADGE = { free: 0, tier: 1, paid: 2 };
     const items = TOOLS.filter(x => x.cat === c.id)
       .filter(x => !freeOnly || x.badge !== 'paid')
+      .sort((a, b) => (RANK[b.id] || 3) - (RANK[a.id] || 3) || BADGE[a.badge] - BADGE[b.badge] || a.name.localeCompare(b.name))
       .filter(x => !q || (x.name + ' ' + x.what.join(' ') + ' ' + x.free.join(' ') + ' ' + x.cat + ' ' + (x.also||'')).toLowerCase().includes(q));
     if (!items.length) return;
     shown += items.length;
