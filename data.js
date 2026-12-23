@@ -3,23 +3,23 @@
    badge: 'free' = free with no paid plan shown · 'tier' = free tier with limits · 'paid' = paid only. */
 window.CHECKED = '2026-12-23';
 window.CATS = [
- {id:'code',   ar:'كود وبرمجة',        en:'Code'},
- {id:'chat',   ar:'دردشة ومساعدين',    en:'Chat'},
- {id:'search', ar:'بحث',               en:'Search'},
- {id:'content',ar:'صناعة المحتوى',     en:'Content'},
- {id:'images', ar:'صور',               en:'Images'},
- {id:'video',  ar:'فيديو',             en:'Video'},
- {id:'present',ar:'عروض تقديمية',      en:'Presentations'},
- {id:'edu',    ar:'أدوات تعليمية',     en:'Education'},
- {id:'games',  ar:'صناعة الألعاب',     en:'Game creation'},
- {id:'agents', ar:'وكلاء وأتمتة',      en:'Agents'}
+ {id:'code',   ar:'كود وبرمجة',    en:'Code',           tab:'كود'},
+ {id:'chat',   ar:'دردشة ومساعدين',en:'Chat',           tab:'دردشة'},
+ {id:'search', ar:'بحث',           en:'Search',         tab:'بحث'},
+ {id:'content',ar:'صناعة المحتوى', en:'Content',        tab:'محتوى'},
+ {id:'images', ar:'صور',           en:'Images',         tab:'صور'},
+ {id:'video',  ar:'فيديو',         en:'Video',          tab:'فيديو'},
+ {id:'present',ar:'عروض تقديمية',  en:'Presentations',  tab:'عروض'},
+ {id:'edu',    ar:'أدوات تعليمية', en:'Education',      tab:'تعليم'},
+ {id:'games',  ar:'صناعة الألعاب', en:'Game creation',  tab:'ألعاب'},
+ {id:'agents', ar:'وكلاء وأتمتة',  en:'Agents',         tab:'وكلاء'}
 ];
 window.TOOLS = [
 /* ================= CODE ================= */
 {id:'copilot',name:'GitHub Copilot',cat:'code',badge:'tier',
  what:['مساعد كود جوه المحرر وعلى GitHub: بيكمّل الكود، وبيشتغل agent على المهمة ويفتح pull request.','Coding assistant in the editor and on GitHub: completions, plus an agent that takes a task and opens a pull request.'],
  free:['2000 إكمال في الشهر + استخدام محدود للدردشة والـagent بموديلات المبتدئين.','2,000 completions a month, plus limited chat and agent use on entry-level models.'],
- plans:[['Free','0','$0'],['Pro','10 دولار / مستخدم / شهر','$10/user/mo'],['Pro+','39 دولار / مستخدم / شهر','$39/user/mo'],['Max','100 دولار / مستخدم / شهر','$100/user/mo']],
+ plans:[['Free','مجاني','Free'],['Pro','10 دولار / مستخدم / شهر','$10/user/mo'],['Pro+','39 دولار / مستخدم / شهر','$39/user/mo'],['Max','100 دولار / مستخدم / شهر','$100/user/mo']],
  note:['الكريدت بـ0.01 دولار وبيستهلك في الدردشة والـagent؛ الإكمالات مش بتاخد كريدت على الباقات المدفوعة.','A credit is $0.01 and is spent on chat and agent work; completions are unlimited on paid plans.'],
  url:'https://github.com/features/copilot/plans',chk:'2026-12-23'},
 {id:'windsurf',name:'Windsurf',cat:'code',badge:'tier',
