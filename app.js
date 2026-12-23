@@ -222,9 +222,10 @@ function logoSweep(){
   document.querySelectorAll('.tool-tile').forEach(t => {
     const img = t.querySelector('img'), mono = t.querySelector('.tile-mono');
     if (!img || !mono) return;
-    const failed = (img.complete && img.naturalWidth < 16) || (!img.complete && img.getAttribute('data-tried') === '1');
-    if (failed) { img.style.display = 'none'; mono.style.display = 'grid'; const p = t.querySelector('.tile-logo'); if (p) p.classList.add('is-loaded'); }
-    img.setAttribute('data-tried','1');
+    if (img.complete && img.naturalWidth < 16) {
+      img.style.display = 'none'; mono.style.display = 'grid';
+      const p = t.querySelector('.tile-logo'); if (p) p.classList.add('is-loaded');
+    }
   });
 }
 setTimeout(logoSweep, 3500); setTimeout(logoSweep, 9000);
