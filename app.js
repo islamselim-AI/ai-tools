@@ -126,7 +126,7 @@ function tile(x){
   return `<button type="button" class="tool-tile is-${x.badge}" data-id="${x.id}" title="${x.name}" aria-label="${x.name}">
     <span class="tile-free" aria-hidden="true"></span>
     <span class="tile-logo">
-      <img src="${logoSrc(x)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${fallbackSrc(x)}'">
+      <img src="${logoSrc(x)}" alt="" loading="lazy" onload="this.parentElement.classList.add('is-loaded')" onerror="this.onerror=null;this.src='${fallbackSrc(x)}'">
       <span class="tile-mono">${monogram(x)}</span>
     </span>
     <span class="tile-name">${x.name}</span>
@@ -209,7 +209,10 @@ document.addEventListener('error', e => {
   const img = e.target;
   if (img.tagName !== 'IMG') return;
   const mono = img.parentElement && img.parentElement.querySelector('.tile-mono');
-  if (mono && img.src.indexOf('s2/favicons') !== -1) { img.style.display = 'none'; mono.style.display = 'grid'; }
+  if (mono && img.src.indexOf('s2/favicons') !== -1) {
+    img.style.display = 'none'; mono.style.display = 'grid';
+    if (img.parentElement) img.parentElement.classList.add('is-loaded');
+  }
 }, true);
 function render(){ applyStatic(); renderTabs(); renderStats(); renderList(); }
 
