@@ -97,30 +97,78 @@ function renderStats(){
     `<div class="stat-tile"><span class="stat-num">${n}</span><span class="stat-label">${l}</span></div>`).join('');
 }
 
-function card(x){
+function domainOf(x){
+  try { return new URL(HOMES[x.id] || x.url).hostname.replace(/^www\./,''); } catch(e){ return ''; }
+}
+function logoSrc(x){
+  const d = domainOf(x);
+  return d ? `https://${d}/apple-touch-icon.png` : '';
+}
+function fallbackSrc(x){
+  const d = domainOf(x);
+  return d ? `https://www.google.com/s2/favicons?domain=${d}&sz=256` : '';
+}
+function monogram(x){
+  const n = (x.name || '?').replace(/[^A-Za-z0-9\u0600-\u06FF]/g,'');
+  return (n[0] || '?').toUpperCase();
+}
+function tile(x){
+  const i = lang === 'ar' ? 0 : 1;
+  return `<button type="button" class="tool-tile is-${x.badge}" data-id="${x.id}" title="${x.name}" aria-label="${x.name}">
+    <span class="tile-free" aria-hidden="true"></span>
+    <span class="tile-logo">
+      <img src="${logoSrc(x)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${fallbackSrc(x)}'">
+      <span class="tile-mono">${monogram(x)}</span>
+    </span>
+    <span class="tile-name">${x.name}</span>
+  </button>`;
+}
+
+function panelHTML(x){
   const i = lang === 'ar' ? 0 : 1;
   const badgeLabel = t('badge.' + x.badge);
-  const home = HOMES[x.id] || x.url;
   const alsoCat = x.also ? `<span class="also">${t('also')} ${x.also}</span>` : '';
   const plans = x.plans.length
     ? x.plans.map(p => `<li class="plan"><span class="plan-n">${p[0]}</span><span class="plan-p">${p[lang === 'ar' ? 1 : 2]}</span></li>`).join('')
     : `<li class="plan"><span class="plan-n">${t('noprice')}</span></li>`;
   const note = x.note ? `<p class="tool-note">${x.note[i]}</p>` : '';
-  return `<article class="tool-card is-${x.badge}" data-name="${x.name.toLowerCase()} ${x.cat}">
-    <div class="tool-top"><h3 class="tool-name">${x.name}</h3><span class="badge is-${x.badge}">${badgeLabel}</span></div>
-    <p class="tool-what">${x.what[i]}</p>
-    ${alsoCat}
-    <div class="free-box"><span class="fb-label">${t('free.label')}</span><p>${x.free[i]}</p></div>
-    <ul class="plans">${plans}</ul>
-    ${note}
-    <div class="tool-foot">
-      <span class="chk">${t('checked')} ${fmtDate(x.chk, lang)}</span>
-      <span class="tool-actions">
-        <a class="btn btn-primary btn-sm" href="${home}" target="_blank" rel="noopener">${t('open')}</a>
-        <a class="btn btn-ghost btn-sm" href="${x.url}" target="_blank" rel="noopener">${t('pricing')}</a>
-      </span>
+  return `<div class="panel-head">
+      <span class="panel-logo"><img src="${logoSrc(x)}" alt="" onerror="this.onerror=null;this.src='${fallbackSrc(x)}'"></span>
+      <div class="panel-title"><h2>${x.name}</h2><span class="badge is-${x.badge}">${badgeLabel}</span></div>
+      <button type="button" class="panel-close" aria-label="${lang==='ar'?'إغلاق':'Close'}">×</button>
     </div>
-  </article>`;
+    <div class="panel-body">
+      <p class="tool-what">${x.what[i]}</p>
+      ${alsoCat}
+      <div class="free-box"><span class="fb-label">${t('free.label')}</span><p>${x.free[i]}</p></div>
+      <ul class="plans">${plans}</ul>
+      ${note}
+      <p class="chk">${t('checked')} ${fmtDate(x.chk, lang)}</p>
+      <div class="panel-foot">
+        <a class="btn btn-primary" href="${HOMES[x.id] || x.url}" target="_blank" rel="noopener">${t('open')}</a>
+        <a class="btn btn-ghost" href="${x.url}" target="_blank" rel="noopener">${t('pricing')}</a>
+      </div>
+    </div>`;
+}
+
+function openPanel(id){
+  const x = TOOLS.find(v => v.id === id); if (!x) return;
+  const p = document.getElementById('panel');
+  p.innerHTML = panelHTML(x);
+  p.classList.add('is-open');
+  document.getElementById('scrim').classList.add('is-open');
+  document.body.classList.add('panel-open');
+  document.querySelectorAll('.tool-tile.is-open').forEach(e => e.classList.remove('is-open'));
+  const tileEl = document.querySelector(`.tool-tile[data-id="${id}"]`); if (tileEl) tileEl.classList.add('is-open');
+  p.querySelector('.panel-close').addEventListener('click', closePanel);
+  p.querySelector('.panel-body').scrollTop = 0;
+  history.replaceState(null, '', location.pathname + location.search + location.hash);
+}
+function closePanel(){
+  document.getElementById('panel').classList.remove('is-open');
+  document.getElementById('scrim').classList.remove('is-open');
+  document.body.classList.remove('panel-open');
+  document.querySelectorAll('.tool-tile.is-open').forEach(e => e.classList.remove('is-open'));
 }
 
 function renderList(){
@@ -140,7 +188,7 @@ function renderList(){
     html += `<section class="cat-block" id="cat-${c.id}">
       <div class="cat-head"><h2>${c[lang]}</h2><span class="cat-count">${items.length} ${t('tools')}</span></div>
       <p class="cat-sub">${LEADS[c.id][lang]}</p>
-      <div class="tool-grid">${items.map(card).join('')}</div>
+      <div class="icon-grid">${items.map(tile).join('')}</div>
     </section>`;
   });
   document.getElementById('list').innerHTML = html;
@@ -148,6 +196,12 @@ function renderList(){
   document.getElementById('count').textContent = `${shown} ${t('tools')}`;
 }
 
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (img.tagName !== 'IMG') return;
+  const mono = img.parentElement && img.parentElement.querySelector('.tile-mono');
+  if (mono && img.src.indexOf('s2/favicons') !== -1) { img.style.display = 'none'; mono.style.display = 'grid'; }
+}, true);
 function render(){ applyStatic(); renderTabs(); renderStats(); renderList(); }
 
 document.getElementById('langBtn').addEventListener('click', () => {
@@ -158,6 +212,12 @@ document.getElementById('langBtn').addEventListener('click', () => {
   render();
 });
 window.addEventListener('hashchange', () => { renderTabs(); renderList(); });
+document.getElementById('list').addEventListener('click', e => {
+  const b = e.target.closest('.tool-tile');
+  if (b) openPanel(b.dataset.id);
+});
+document.getElementById('scrim').addEventListener('click', closePanel);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
 document.getElementById('q').addEventListener('input', renderList);
 document.getElementById('freeOnly').addEventListener('change', renderList);
 render();
