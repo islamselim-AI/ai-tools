@@ -17,9 +17,10 @@
  background:linear-gradient(135deg,var(--blue-600),var(--sky))}
 .tile-name{
  font-size:12.5px;font-weight:700;color:var(--navy);text-align:center;line-height:1.25;
- opacity:0;transition:opacity .12s ease;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+ opacity:1;transition:color .12s ease;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
 }
-.tool-tile:hover .tile-name,.tool-tile:focus-visible .tile-name,.tool-tile.is-open .tile-name{opacity:1}
+.tool-tile:hover .tile-name,.tool-tile:focus-visible .tile-name,.tool-tile.is-open .tile-name{opacity:1;color:var(--blue-600)}
+.tool-tile.is-paid:hover .tile-name,.tool-tile.is-paid:focus-visible .tile-name,.tool-tile.is-paid.is-open .tile-name{color:#fff}
 .tile-free{position:absolute;top:7px;inset-inline-end:7px;width:9px;height:9px;border-radius:50%;background:#0E9F6E;box-shadow:0 0 0 2px #fff}
 .tool-tile.is-paid .tile-free{background:#CBD5E1}
 html[lang="ar"] .tile-name{font-size:12.5px}
