@@ -20,6 +20,25 @@
 .tool-tile.is-paid .tile-free{background:#CBD5E1}
 html[lang="ar"] .tile-name{font-size:12.5px}
 
+/* pricing carried by the tile background: light = free, mid = free tier plus paid plans, dark = paid only */
+.tool-tile.is-free{background:#F7FBFF;border-color:#D9E8F6}
+.tool-tile.is-tier{background:#DCE9F6;border-color:#C2D8EC}
+.tool-tile.is-paid{background:var(--navy);border-color:var(--navy)}
+.tool-tile.is-paid .tile-name{color:#E9F3FC}
+.tool-tile.is-paid .tile-logo{background:#F4F8FC;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.tool-tile.is-paid .tile-free{background:#34D399;box-shadow:0 0 0 2px var(--navy)}
+.tool-tile.is-paid:hover,.tool-tile.is-paid:focus-visible{border-color:var(--sky);box-shadow:0 10px 24px rgba(8,25,48,.38)}
+.tool-tile.is-paid.is-open{border-color:var(--sky);box-shadow:0 0 0 2px #2C4A70,0 10px 24px rgba(8,25,48,.38)}
+
+/* legend for the tile colours */
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:12px 2px 0;font-size:13px;font-weight:600;color:#48607A}
+.legend-title{color:var(--navy-700)}
+.legend .lg{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:16px;height:16px;border-radius:5px;border:1px solid var(--line);display:inline-block}
+.legend .sw-free{background:#F7FBFF}
+.legend .sw-tier{background:#DCE9F6}
+.legend .sw-paid{background:var(--navy);border-color:var(--navy)}
+
 /* side panel */
 .panel{
  position:fixed;top:0;inset-inline-end:0;height:100vh;width:min(34vw,440px);min-width:340px;
