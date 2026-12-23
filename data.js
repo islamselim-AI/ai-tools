@@ -287,7 +287,7 @@ window.TOOLS = [
  note:["تأتي الحدود الأعلى مع خطط Google AI المدفوعة.",'Higher limits come with the paid Google AI plans.'],
  url:'https://notebooklm.google.com/',chk:'2026-12-23'},
 /* ================= GAMES ================= */
-{id:'scenario',name:'Scenario',cat:'games',also:'صور',badge:'tier',
+{id:'scenario',name:'Scenario',cat:'games',also:'صور',icon:'https://www.scenario.com/favicon.ico',badge:'tier',
  what:["توليد أصول ألعاب (شخصيات وبيئات وأيقونات) بأسلوب العلامة، مع تدريب نموذج خاص.",'Game asset generation (characters, environments, icons) in your style, plus custom model training.'],
  free:["خمسون وحدة يوميًا للتجربة، مع بطاقة مطلوبة عند التسجيل.",'50 daily credits to explore; a card is required at signup.'],
  plans:[['Starter','15 دولار / شهر (1500 كريدت)','$15/mo (1,500 credits)'],['Pro','45 دولار / شهر (5000 كريدت)','$45/mo (5,000 credits)']],
@@ -637,7 +637,7 @@ window.TOOLS = [
  plans:[['Google AI Plus','4.99 دولار / شهر (200 وحدة)','$4.99/mo (200 credits)'],['Google AI Pro','19.99 دولار / شهر (1000 وحدة)','$19.99/mo (1,000 credits)'],['Google AI Ultra','99.99 دولار / شهر (10000 وحدة)','$99.99/mo (10,000 credits)'],['Ultra 20x','199.99 دولار / شهر (25000 وحدة)','$199.99/mo (25,000 credits)']],
  note:['وحدات Flow تُمنح ضمن خطط Google AI، وهي نفس الاشتراك الذي يغطي Gemini.','Flow credits come with the Google AI plans, the same subscription that covers Gemini.'],
  url:'https://gemini.google/subscriptions/',chk:'2026-12-23'},
-{id:'googlevids',name:'Google Vids',cat:'video',badge:'paid',
+{id:'googlevids',name:'Google Vids',cat:'video',badge:'paid',icon:'https://www.gstatic.com/images/branding/productlogos/vids_2026/v2/web/192px.svg',
  what:['محرر فيديو داخل Google Workspace لإنشاء فيديوهات العمل والتدريب بالذكاء الاصطناعي.','A video editor inside Google Workspace for work and training videos built with AI.'],
  free:['غير متاح كأداة مستقلة؛ يُستخدم ضمن اشتراك Google Workspace.','Not available standalone; it runs inside a Google Workspace subscription.'],
  plans:[['Business Starter','7 دولارات / مستخدم / شهر (3.50 عرضًا حتى أبريل 2027)','$7/user/mo ($3.50 promo until Apr 2027)'],['Business Standard','14 دولارًا / مستخدم / شهر','$14/user/mo'],['Business Plus','22 دولارًا / مستخدم / شهر','$22/user/mo']],
