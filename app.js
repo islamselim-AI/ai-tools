@@ -23,7 +23,7 @@ const LEADS = {
 const T = {
  'a11y.skip':{ar:'تخطَّ إلى المحتوى',en:'Skip to content'},
  'brand.name':{ar:'دليل أدوات الذكاء الاصطناعي',en:'AI tools directory'},
- 'brand.tag':{ar:'إعداد: إسلام سليم — خطة مجانية وباقات وأسعار وتاريخ تحقق',en:'Prepared by Islam Selim — free tier, plans, prices and a check date'},
+ 'brand.tag':{ar:'إسلام سليم — بمساعدة Instinct',en:'Islam Selim — built with Instinct'},
  'nav.label':{ar:'الأقسام',en:'Sections'},
  'nav.all':{ar:'الكل',en:'All'},
  'hero.h1':{ar:'أدوات الذكاء الاصطناعي مصنّفة حسب الاستخدام الفعلي',en:'AI tools, sorted by what they actually do'},
