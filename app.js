@@ -44,6 +44,10 @@ const T = {
  'badge.free':{ar:'مجاني',en:'Free'},
  'badge.tier':{ar:'خطة مجانية',en:'Free tier'},
  'badge.paid':{ar:'مدفوع فقط',en:'Paid only'},
+ 'legend.title':{ar:'لون البطاقة يدل على التسعير:',en:'Tile colour shows pricing:'},
+ 'legend.free':{ar:'مجاني بالكامل',en:'Free throughout'},
+ 'legend.tier':{ar:'خطة مجانية وباقات مدفوعة',en:'Free tier plus paid plans'},
+ 'legend.paid':{ar:'مدفوع فقط',en:'Paid only'},
  'free.label':{ar:'حدود الخطة المجانية',en:'The free plan allows'},
  'open':{ar:'زيارة الأداة',en:'Open tool'},
  'pricing':{ar:'صفحة الأسعار',en:'Pricing page'},
@@ -95,6 +99,11 @@ function renderStats(){
   ];
   document.getElementById('stats').innerHTML = tiles.map(([n, l]) =>
     `<div class="stat-tile"><span class="stat-num">${n}</span><span class="stat-label">${l}</span></div>`).join('');
+  const legend = document.getElementById('legend');
+  if (legend) legend.innerHTML = `<span class="legend-title">${t('legend.title')}</span>` +
+    `<span class="lg"><i class="sw-free"></i>${t('legend.free')}</span>` +
+    `<span class="lg"><i class="sw-tier"></i>${t('legend.tier')}</span>` +
+    `<span class="lg"><i class="sw-paid"></i>${t('legend.paid')}</span>`;
 }
 
 function domainOf(x){
@@ -181,7 +190,7 @@ function renderList(){
     const BADGE = { free: 0, tier: 1, paid: 2 };
     const items = TOOLS.filter(x => x.cat === c.id)
       .filter(x => !freeOnly || x.badge !== 'paid')
-      .sort((a, b) => (RANK[b.id] || 3) - (RANK[a.id] || 3) || BADGE[a.badge] - BADGE[b.badge] || a.name.localeCompare(b.name))
+      .sort((a, b) => BADGE[a.badge] - BADGE[b.badge] || (RANK[b.id] || 3) - (RANK[a.id] || 3) || a.name.localeCompare(b.name))
       .filter(x => !q || (x.name + ' ' + x.what.join(' ') + ' ' + x.free.join(' ') + ' ' + x.cat + ' ' + (x.also||'')).toLowerCase().includes(q));
     if (!items.length) return;
     shown += items.length;
