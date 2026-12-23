@@ -126,7 +126,7 @@ function tile(x){
   return `<button type="button" class="tool-tile is-${x.badge}" data-id="${x.id}" title="${x.name}" aria-label="${x.name}">
     <span class="tile-free" aria-hidden="true"></span>
     <span class="tile-logo">
-      <img src="${logoSrc(x)}" alt="" loading="lazy" onload="this.parentElement.classList.add('is-loaded')" onerror="this.onerror=null;this.src='${fallbackSrc(x)}'">
+      <img src="${logoSrc(x)}" alt="" loading="lazy" onload="if(this.naturalWidth){this.parentElement.classList.add('is-loaded')}else{this.style.display='none';var m=this.parentElement.querySelector('.tile-mono');if(m)m.style.display='grid';this.parentElement.classList.add('is-loaded')}" onerror="this.onerror=null;this.src='${fallbackSrc(x)}'">
       <span class="tile-mono">${monogram(x)}</span>
     </span>
     <span class="tile-name">${x.name}</span>
