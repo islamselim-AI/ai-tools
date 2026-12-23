@@ -78,7 +78,7 @@ function renderTabs(){
   const nav = document.getElementById('tabs');
   const cur = (location.hash.replace('#/','') || 'all');
   nav.innerHTML = ['all', ...CATS.map(c => c.id)].map(id => {
-    const label = id === 'all' ? t('nav.all') : (CATS.find(c => c.id === id)[lang] || '');
+    const c = CATS.find(x => x.id === id); const label = id === 'all' ? t('nav.all') : (lang === 'ar' ? c.tab : c.en);
     return `<a href="#/${id === 'all' ? '' : id}" data-route="${id}" class="tab${cur === id ? ' is-active' : ''}">${label}</a>`;
   }).join('');
 }
