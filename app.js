@@ -110,6 +110,7 @@ function domainOf(x){
   try { return new URL(HOMES[x.id] || x.url).hostname.replace(/^www\./,''); } catch(e){ return ''; }
 }
 function logoSrc(x){
+  if (x.icon) return x.icon;
   const d = domainOf(x);
   return d ? `https://${d}/apple-touch-icon.png` : '';
 }
@@ -126,7 +127,7 @@ function tile(x){
   return `<button type="button" class="tool-tile is-${x.badge}" data-id="${x.id}" title="${x.name}" aria-label="${x.name}">
     <span class="tile-free" aria-hidden="true"></span>
     <span class="tile-logo">
-      <img src="${logoSrc(x)}" alt="" loading="lazy" onload="if(this.naturalWidth){this.parentElement.classList.add('is-loaded')}else{this.style.display='none';var m=this.parentElement.querySelector('.tile-mono');if(m)m.style.display='grid';this.parentElement.classList.add('is-loaded')}" onerror="this.onerror=null;this.src='${fallbackSrc(x)}'">
+      <img src="${logoSrc(x)}" alt="" data-explicit="${x.icon ? '1' : '0'}" loading="lazy" onload="if(this.naturalWidth){this.parentElement.classList.add('is-loaded')}else{this.style.display='none';var m=this.parentElement.querySelector('.tile-mono');if(m)m.style.display='grid';this.parentElement.classList.add('is-loaded')}" onerror="this.onerror=null;this.src='${fallbackSrc(x)}'">
       <span class="tile-mono">${monogram(x)}</span>
     </span>
     <span class="tile-name">${x.name}</span>
@@ -209,7 +210,8 @@ document.addEventListener('error', e => {
   const img = e.target;
   if (img.tagName !== 'IMG') return;
   const mono = img.parentElement && img.parentElement.querySelector('.tile-mono');
-  if (mono && img.src.indexOf('s2/favicons') !== -1) {
+  const explicit = img.getAttribute('data-explicit') === '1';
+  if (mono && (img.src.indexOf('s2/favicons') !== -1 || explicit)) {
     img.style.display = 'none'; mono.style.display = 'grid';
     if (img.parentElement) img.parentElement.classList.add('is-loaded');
   }
