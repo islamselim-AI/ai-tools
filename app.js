@@ -1,5 +1,8 @@
 /* AI tools directory — renders cards from data.js, Arabic default, English at ?lang=en */
 const TOOLS = window.TOOLS || [], CATS = window.CATS || [], HOMES = window.HOMES || {};
+const PIN = { instinct: 1 };                     // pinned first inside its section
+const GOOGLE = new Set(['gemini','googleflow','googlevids','nanobanana','notebooklm']); // Google tools lead the free-capable tools
+const gFirst = t => (GOOGLE.has(t.id) && t.badge !== 'paid') ? 1 : 0;
 const CHECKED = window.CHECKED;
 const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const EN_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -191,7 +194,7 @@ function renderList(){
     const BADGE = { free: 0, tier: 1, paid: 2 };
     const items = TOOLS.filter(x => x.cat === c.id)
       .filter(x => !freeOnly || x.badge !== 'paid')
-      .sort((a, b) => BADGE[a.badge] - BADGE[b.badge] || (RANK[b.id] || 3) - (RANK[a.id] || 3) || a.name.localeCompare(b.name))
+      .sort((a, b) => (PIN[b.id] || 0) - (PIN[a.id] || 0) || gFirst(b) - gFirst(a) || BADGE[a.badge] - BADGE[b.badge] || (RANK[b.id] || 3) - (RANK[a.id] || 3) || a.name.localeCompare(b.name))
       .filter(x => !q || (x.name + ' ' + x.what.join(' ') + ' ' + x.free.join(' ') + ' ' + x.cat + ' ' + (x.also||'')).toLowerCase().includes(q));
     if (!items.length) return;
     shown += items.length;
