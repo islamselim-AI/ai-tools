@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AI">
+<title>AI</title>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC9DC"/><stop offset="1" stop-color="#FF9FC0"/></linearGradient>
+ <linearGradient id="fg" x1="0.2" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#8E1B33"/><stop offset="1" stop-color="#4F0A17"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b0"/><feGaussianBlur in="SourceGraphic" stdDeviation="22" result="b1"/><feGaussianBlur in="SourceGraphic" stdDeviation="46" result="b2"/><feMerge><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="b0"/></feMerge></filter>
+</defs>
+<rect width="512" height="512" rx="108" fill="url(#bg)"/>
+<g fill="#FF2D66" opacity="1" filter="url(#glow)"><path transform="translate(51.54 392.00)" d="M199.3087742799732 -49.55391828533154H89.63429336905558L72.32685867381112 0.0H1.8218352310783656L102.56932350971198 -272.0H186.19156061620896L286.9390488948426 0.0H216.43402545210984ZM107.1239115874079 -100.01875418620227H181.63697253851305L144.47153382451438 -208.2357669122572Z"/><path transform="translate(321.64 392.00)" d="M34.25050234427327 -272.0H104.39115874079035V0.0H34.25050234427327Z"/></g>
+<g fill="none" stroke="#FFE9F2" stroke-width="5" stroke-linejoin="round" opacity=".95"><path transform="translate(51.54 392.00)" d="M199.3087742799732 -49.55391828533154H89.63429336905558L72.32685867381112 0.0H1.8218352310783656L102.56932350971198 -272.0H186.19156061620896L286.9390488948426 0.0H216.43402545210984ZM107.1239115874079 -100.01875418620227H181.63697253851305L144.47153382451438 -208.2357669122572Z"/><path transform="translate(321.64 392.00)" d="M34.25050234427327 -272.0H104.39115874079035V0.0H34.25050234427327Z"/></g>
+<g fill="url(#fg)"><path transform="translate(51.54 392.00)" d="M199.3087742799732 -49.55391828533154H89.63429336905558L72.32685867381112 0.0H1.8218352310783656L102.56932350971198 -272.0H186.19156061620896L286.9390488948426 0.0H216.43402545210984ZM107.1239115874079 -100.01875418620227H181.63697253851305L144.47153382451438 -208.2357669122572Z"/><path transform="translate(321.64 392.00)" d="M34.25050234427327 -272.0H104.39115874079035V0.0H34.25050234427327Z"/></g>
+</svg>
