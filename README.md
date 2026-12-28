@@ -47,3 +47,57 @@ A public directory of AI tools grouped by what they actually do. Every card carr
 ## النشر
 
 الموقع منشور على GitHub Pages من الفرع `main` (الجذر). أي تعديل على `data.js` ينشر تلقائيًا في أقل من دقيقة. عند تغيير `app.js` أو ملفات التنسيق يُرفع رقم النسخة `?v=` في `index.html` لتجاوز ذاكرة المتصفح المؤقتة.
+
+---
+
+# دليل أدوات الذكاء الاصطناعي
+
+**دليل أدوات الذكاء الاصطناعي مقسّم حسب الاستخدام: كود، دردشة، بحث، محتوى، صور، فيديو، عروض، تعليم، ألعاب، وكلاء — بأسعار كل باقة وتاريخ فحص كل سعر.**
+
+AI tools directory grouped by use: code, chat, search, content, images, video, presentations, education, games, agents, with each plan's price and the date the price was checked.
+
+## الرابط الحي / Live site
+
+https://islamselim-ai.github.io/ai-tools/
+
+## شكل المجلدات / Folder structure
+
+```
+├── css/
+│   ├── grid.css
+│   ├── styles.css
+│   └── tools.css
+├── images/
+│   ├── apple-touch-icon.png
+│   ├── favicon-16.png
+│   ├── favicon-192.png
+│   ├── favicon-32.png
+│   └── favicon.svg
+├── js/
+│   ├── app.js
+│   └── data.js
+├── README.md
+└── index.html
+```
+
+## قاعدة إضافة أي ملف جديد / Where a new file goes
+
+| النوع / Type | المكان / Folder |
+|---|---|
+| الصفحة الرئيسية / Main page | `index.html` في جذر المستودع — لازم يفضل في الجذر عشان GitHub Pages يفتحه |
+| صفحات HTML تانية / Other HTML pages | `html/` |
+| ملفات التنسيق / Stylesheets | `css/` |
+| ملفات JavaScript | `js/` (مكتبات خارجية في `js/vendor/`) |
+| صور / Images | `images/` |
+| فيديو / Videos | `videos/` |
+| ملفات PDF ومستندات / Documents | `docs/` |
+| خطوط / Fonts | `fonts/` |
+
+> كل ملف جديد لازم يتحط في مجلده، وكل رابط في الصفحات يشاور على المسار الجديد.
+
+> Every new file goes in its folder, and every reference in the pages must point at the new path.
+
+
+## ملاحظات / Notes
+
+بيانات الأدوات والأسعار في `js/data.js`، والواجهة في `js/app.js`.
