@@ -4,6 +4,8 @@ const PIN = { instinct: 1 };                     // pinned first inside its sect
 const GOOGLE = new Set(['gemini','googleflow','googlevids','nanobanana','notebooklm']); // Google tools lead the free-capable tools
 const gFirst = t => (GOOGLE.has(t.id) && t.badge !== 'paid') ? 1 : 0;
 const CHECKED = window.CHECKED;
+const FEATURED = window.FEATURED || [];          // the four tools that open the home page
+const NEWS = window.NEWS || [];                   // one item per day, newest first, from news.js
 const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const EN_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 function fmtDate(iso, lang){
@@ -21,7 +23,9 @@ const LEADS = {
  present:{ar:'عروض تقديمية من فكرة أو ملف: شرائح تُصمم تلقائيًا، وبعضها يعمل داخل PowerPoint وSlides.',en:'Decks from a prompt or a file: slides that lay themselves out, some inside PowerPoint and Slides.'},
  edu:{ar:'أدوات للمعلم والطالب: إعداد الدروس، والتقييم، وتلخيص المصادر، والتغذية الراجعة.',en:'Tools for teachers and students: lesson prep, assessment, source summarising and feedback.'},
  games:{ar:'أصول ثلاثية الأبعاد وأفكار تصميم: من صورة إلى شخصية أو نموذج جاهز لمحرك اللعبة.',en:'Game assets, 3D and design help: from an image to a character or an engine-ready model.'},
- agents:{ar:'وكلاء وأتمتة: يربطون التطبيقات وينفذون الخطوات بدلًا من تنفيذها يدويًا.',en:'Agents and automation: they connect apps and run steps for you.'}
+ agents:{ar:'وكلاء وأتمتة: يربطون التطبيقات وينفذون الخطوات بدلًا من تنفيذها يدويًا.',en:'Agents and automation: they connect apps and run steps for you.'},
+ web:{ar:'بناء المواقع والتطبيقات من وصف أو صورة: توليد الواجهة والنشر، وأغلبها خطة مجانية محدودة.',en:'Sites and apps built from a description or an image: interface, code and publishing, most with a limited free plan.'},
+ prompts:{ar:'مكتبات وكتالوجات برومبتات جاهزة للبيع أو للاستخدام، ومنصات لتجربة البرومبت ومقارنته.',en:'Prompt libraries, marketplaces and testing tools: ready-made prompts you can use or buy.'}
 };
 const T = {
  'a11y.skip':{ar:'تخطَّ إلى المحتوى',en:'Skip to content'},
@@ -58,6 +62,15 @@ const T = {
  'also':{ar:'ويُستخدم أيضًا في:',en:'Also:'},
  'noprice':{ar:'لم يُقرأ السعر من الصفحة الرسمية',en:'Price not readable on the official page'},
  'tools':{ar:'أداة',en:'tools'},
+ 'home.featured':{ar:'أهم أربع أدوات',en:'The four that matter most'},
+ 'home.featuredSub':{ar:'ابدأ من هنا إن لم تكن تعرف من أين تبدأ.',en:'Start here if you do not know where to start.'},
+ 'news.title':{ar:'الجديد في عالم الذكاء الاصطناعي',en:'What is new in AI'},
+ 'news.sub':{ar:'خبر واحد كل يوم لمن يعمل على أدوات الذكاء الاصطناعي، مكتوب له مباشرة.',en:'One item a day, written for the people who work with these tools.'},
+ 'news.empty':{ar:'لا يوجد خبر منشور بعد.',en:'No item published yet.'},
+ 'news.new':{ar:'جديد',en:'New'},
+ 'news.tag':{ar:'يوميًا',en:'Daily'},
+ 'tip.label':{ar:'نصيحة استخدام',en:'How to use it well'},
+ 'home.open':{ar:'افتح البطاقة',en:'Open the card'},
  'stat.tools':{ar:'أداة في الدليل',en:'tools listed'},
  'stat.cats':{ar:'قسمًا',en:'categories'},
  'stat.free':{ar:'بخطة مجانية',en:'have a free tier'},
@@ -154,6 +167,7 @@ function panelHTML(x){
       <p class="tool-what">${x.what[i]}</p>
       ${alsoCat}
       <div class="free-box"><span class="fb-label">${t('free.label')}</span><p>${x.free[i]}</p></div>
+      ${x.tip ? `<div class="tip-box"><span class="tip-label">${t('tip.label')}</span><p>${x.tip[i]}</p></div>` : ''}
       <ul class="plans">${plans}</ul>
       ${note}
       <p class="chk">${t('checked')} ${fmtDate(x.chk, lang)}</p>
@@ -184,6 +198,45 @@ function closePanel(){
   document.querySelectorAll('.tool-tile.is-open').forEach(e => e.classList.remove('is-open'));
 }
 
+function featuredHTML(){
+  const i = lang === 'ar' ? 0 : 1;
+  const items = FEATURED.map(id => TOOLS.find(x => x.id === id)).filter(Boolean);
+  if (!items.length) return '';
+  return `<section class="home-block" id="home-top">
+    <div class="cat-head"><h2>${t('home.featured')}</h2></div>
+    <p class="cat-sub">${t('home.featuredSub')}</p>
+    <div class="feature-row">${items.map(x => `
+      <button type="button" class="feature-card is-${x.badge}" data-id="${x.id}">
+        <span class="fc-logo"><img src="${logoSrc(x)}" alt="" loading="eager" onerror="this.onerror=null;this.src='${fallbackSrc(x)}'"></span>
+        <span class="fc-body">
+          <span class="fc-name">${x.name}</span>
+          <span class="fc-what">${x.what[i]}</span>
+          <span class="fc-price">${x.plans.length ? x.plans[0][i === 0 ? 1 : 2] : t('noprice')}</span>
+        </span>
+      </button>`).join('')}</div>
+  </section>`;
+}
+
+function newsHTML(){
+  if (!NEWS.length) return '';
+  const k = lang === 'ar' ? 'ar' : 'en';
+  const items = NEWS.slice().sort((a,b) => (a.d < b.d ? 1 : -1)).slice(0, 8);
+  return `<section class="home-block" id="home-news">
+    <div class="cat-head"><h2>${t('news.title')}</h2><span class="cat-count">${t('news.tag')}</span></div>
+    <p class="cat-sub">${t('news.sub')}</p>
+    <div class="news-list">${items.map((n, idx) => `
+      <article class="news-card${idx === 0 ? ' is-new' : ''}">
+        <div class="news-head">
+          <span class="news-date">${fmtDate(n.d, lang)}</span>
+          ${idx === 0 ? `<span class="news-flag">${t('news.new')}</span>` : ''}
+        </div>
+        <h3>${n[k].t}</h3>
+        <p>${n[k].b}</p>
+        ${n[k].l ? `<a class="news-link" href="${n[k].l}" target="_blank" rel="noopener">${n[k].lText || n[k].l}</a>` : ''}
+      </article>`).join('')}</div>
+  </section>`;
+}
+
 function renderList(){
   const route = location.hash.replace('#/','') || 'all';
   const q = (document.getElementById('q').value || '').trim().toLowerCase();
@@ -204,7 +257,8 @@ function renderList(){
       <div class="icon-grid">${items.map(tile).join('')}</div>
     </section>`;
   });
-  document.getElementById('list').innerHTML = html;
+  const homeTop = (route === 'all' && !q && !freeOnly) ? (featuredHTML() + newsHTML()) : '';
+  document.getElementById('list').innerHTML = homeTop + html;
   document.getElementById('empty').style.display = shown ? 'none' : 'block';
   document.getElementById('count').textContent = `${shown} ${t('tools')}`;
 }
@@ -245,6 +299,8 @@ document.getElementById('langBtn').addEventListener('click', () => {
 });
 window.addEventListener('hashchange', () => { renderTabs(); renderList(); });
 document.getElementById('list').addEventListener('click', e => {
+  const f = e.target.closest('.feature-card');
+  if (f) { openPanel(f.dataset.id); return; }
   const b = e.target.closest('.tool-tile');
   if (b) openPanel(b.dataset.id);
 });

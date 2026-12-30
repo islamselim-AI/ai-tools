@@ -80,4 +80,7 @@ html[lang="ar"] .plan-p{font-size:15px}
 .stat-tile{display:flex;flex-direction:column;gap:2px}
 .stat-num,.stat-label{display:block}
 .tab{padding:9px 11px;font-size:14.5px}
-@media (min-width:861px){.tabs{flex-wrap:wrap}}
+@media (min-width:861px){
+  .tabs{flex-wrap:nowrap;gap:2px;padding:4px}
+  .tab{padding:9px 7px;font-size:13.5px}
+}
