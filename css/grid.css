@@ -87,9 +87,9 @@ body.panel-open{overflow:hidden}
  font-size:12px;font-weight:800;vertical-align:middle
 }
 
-/* ---- home: four featured cards + the daily news block (30 Dec) ---- */
+/* ---- home: six featured cards (3 + 3) + the daily news block (31 Dec) ---- */
 .home-block{margin:26px 0 30px}
-.feature-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6px}
+.feature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
 .feature-card{
  display:flex;align-items:flex-start;gap:12px;text-align:start;width:100%;
  background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 14px;cursor:pointer;

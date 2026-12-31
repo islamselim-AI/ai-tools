@@ -4,7 +4,7 @@ const PIN = { instinct: 1 };                     // pinned first inside its sect
 const GOOGLE = new Set(['gemini','googleflow','googlevids','nanobanana','notebooklm']); // Google tools lead the free-capable tools
 const gFirst = t => (GOOGLE.has(t.id) && t.badge !== 'paid') ? 1 : 0;
 const CHECKED = window.CHECKED;
-const FEATURED = window.FEATURED || [];          // the four tools that open the home page
+const FEATURED = window.FEATURED || [];          // the six tools that open the home page
 const NEWS = window.NEWS || [];                   // one item per day, newest first, from news.js
 const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const EN_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -62,7 +62,7 @@ const T = {
  'also':{ar:'ويُستخدم أيضًا في:',en:'Also:'},
  'noprice':{ar:'لم يُقرأ السعر من الصفحة الرسمية',en:'Price not readable on the official page'},
  'tools':{ar:'أداة',en:'tools'},
- 'home.featured':{ar:'أهم أربع أدوات',en:'The four that matter most'},
+ 'home.featured':{ar:'أدوات هامة',en:'Important tools'},
  'home.featuredSub':{ar:'ابدأ من هنا إن لم تكن تعرف من أين تبدأ.',en:'Start here if you do not know where to start.'},
  'news.title':{ar:'الجديد في عالم الذكاء الاصطناعي',en:'What is new in AI'},
  'news.sub':{ar:'خبر واحد كل يوم لمن يعمل على أدوات الذكاء الاصطناعي، مكتوب له مباشرة.',en:'One item a day, written for the people who work with these tools.'},
