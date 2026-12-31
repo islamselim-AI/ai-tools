@@ -3,7 +3,7 @@
    badge: 'free' = free with no paid plan shown · 'tier' = free tier with limits · 'paid' = paid only. */
 window.CHECKED = '2026-12-28';
 /* الكروت الأربعة اللي تفتح بيها الصفحة الأولى، بالترتيب */
-window.FEATURED = ['instinct','gemini','chatgpt','claude','perplexity','mscopilot'];
+window.FEATURED = ['gemini','chatgpt','claude','mscopilot','perplexity','instinct'];
 window.CATS = [
  {id:'code',   ar:'كود وبرمجة',    en:'Code',           tab:'كود'},
  {id:'chat',   ar:'دردشة ومساعدين',en:'Chat',           tab:'دردشة'},
